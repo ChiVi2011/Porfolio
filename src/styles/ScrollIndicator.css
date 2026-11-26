@@ -59,3 +59,13 @@
     animation: none;
   }
 }
+@media screen and (min-width: 376px) and (max-width: 767px) {
+  .ScrollIndicator {
+    display: none;
+  }
+}
+@media screen and (min-width: 834px) and (max-width: 1194px) {
+  .ScrollIndicator {
+    display: none;
+  }
+}

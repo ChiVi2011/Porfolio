@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "../styles/Navbar.css";
 import Logo from "../assets/logo.png";
+import BubbleMenu from "./BubbleMenu";
 const navMenu = [
   { label: "Trang chủ", href: "#home" },
   { label: "Về Tôi", href: "#about" },
@@ -8,7 +9,20 @@ const navMenu = [
   { label: "Dự Án", href: "#project" },
   { label: "Chứng Chỉ", href: "#certificate" },
 ];
+// Tạo số ngẫu nhiên trong khoảng [min, max] → mỗi lần tải trang menu xếp khác nhau
+const random = (min, max) => Math.round(min + Math.random() * (max - min));
 
+const bubbleItems = navMenu.map((item) => ({
+  ...item,
+  ariaLabel: item.label,
+  rotation: random(-5, 5), // góc nghiêng (độ) – để nhỏ cho khỏi chạm nhau
+  offsetX: random(0, 40), // lệch ngang (px) – dùng margin nên không bị chồng
+  offsetY: random(0, 16), // lệch dọc (px)
+  hoverStyles: {
+    bgColor: "#3b82f6",
+    textColor: "#ffffff",
+  },
+}));
 export default function Navbar() {
   // Tạp biến activeMenu thêm class active
   const [activeMenu, setActiveMenu] = useState();
@@ -44,6 +58,18 @@ export default function Navbar() {
   return (
     <>
       <div className="container">
+        <div className="mobile-navbar">
+          <BubbleMenu
+            logo={<img src={Logo} alt="Logo" />}
+            items={bubbleItems}
+            menuAriaLabel="Toggle navigation"
+            menuBg="#ffffff"
+            useFixedPosition={true}
+            animationEase="back.out(1.5)"
+            animationDuration={0.5}
+            staggerDelay={0.12}
+          />
+        </div>
         <nav className="navbar" data-aos="fade-down">
           <div className="logo">
             <img src={Logo} alt="" />

@@ -113,7 +113,7 @@
 }
 
 /* =========================
-   TABLET
+   TABLET NGANG
 ========================= */
 
 @media (min-width: 600px) and (max-width: 1366px) and (orientation: landscape) {
@@ -125,5 +125,195 @@
   }
   .homeTitleJob h2 {
     font-size: 40px;
+  }
+}
+/* =========================
+   MOBILE + TABLET DỌC
+========================= */
+@media screen and (min-width: 376px) and (max-width: 767px) {
+  .home {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  /* INTRO */
+  .homeIntro {
+    position: relative;
+    margin: 25% 0 0 30px;
+    align-self: flex-start;
+    text-align: left;
+    width: auto;
+    z-index: 3;
+  }
+
+  .homeIntro h2 {
+    font-size: 35px;
+  }
+
+  .homeIntro p {
+    font-size: 15px;
+  }
+
+  /* CHARACTER */
+  .image {
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    left: 50%;
+    bottom: 10%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 85%,
+      rgba(0, 0, 0, 0.7) 93%,
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 85%,
+      rgba(0, 0, 0, 0.7) 90%,
+      transparent 100%
+    );
+  }
+
+  .characterAtropos {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .characterAtropos .atropos-inner {
+    height: 100%;
+    overflow: visible;
+  }
+
+  .characterAtropos img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  /* JOB TITLE */
+  .homeTitleJob {
+    position: absolute;
+    bottom: 5%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+  }
+
+  .homeTitleJob h2 {
+    font-size: 40px;
+  }
+}
+@media screen and (min-width: 834px) and (max-width: 1194px) {
+  .home {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  /* INTRO */
+  .homeIntro {
+    position: relative;
+    margin-top: 10%;
+    margin-left: 5%;
+    align-self: flex-start;
+    text-align: left;
+    width: auto;
+    z-index: 3;
+  }
+
+  .homeIntro h2 {
+    font-size: 60px;
+  }
+
+  .homeIntro p {
+    font-size: 25px;
+  }
+
+  /* CHARACTER */
+  .image {
+    position: absolute;
+    width: 100%;
+    height: 60%;
+    left: 50%;
+    bottom: 17%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 85%,
+      rgba(0, 0, 0, 0.7) 93%,
+      transparent 100%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 85%,
+      rgba(0, 0, 0, 0.7) 90%,
+      transparent 100%
+    );
+  }
+
+  .characterAtropos {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .characterAtropos .atropos-inner {
+    height: 100%;
+    overflow: visible;
+  }
+
+  .characterAtropos img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  /* JOB TITLE */
+  .homeTitleJob {
+    position: absolute;
+    bottom: 14%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+  }
+
+  .homeTitleJob h2 {
+    font-size: 55px;
   }
 }
