@@ -237,3 +237,60 @@
   left: 30px;
   bottom: 10%;
 }
+
+/* Reponsize ipad */
+@media screen and (min-width: 834px) and (max-width: 1194px) {
+  .about_me {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  /* Bỏ chiều cao 100vh để ảnh không chiếm hết màn hình, đẩy nội dung xuống khuất */
+  .image_about {
+    height: auto;
+  }
+  .image_about img {
+    height: 400px;
+    object-fit: contain;
+  }
+  .about_arrow_prev,
+  .about_arrow_next {
+    display: none;
+  }
+  .content_about {
+    width: 100%;
+    max-width: 750px;
+    padding: 0;
+  }
+}
+/* Reponsize iphone */
+@media screen and (min-width: 376px) and (max-width: 767px) {
+  .about_me {
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+  }
+  .about_arrow_prev,
+  .about_arrow_next {
+    display: none;
+  }
+  .image_about {
+    width: 100%;
+    height: auto;
+  }
+  .image_about img {
+    height: 300px;
+    object-fit: contain;
+  }
+  .content_about {
+    width: 100%;
+    max-width: 560px;
+    padding: 0;
+    min-width: 0;
+  }
+}

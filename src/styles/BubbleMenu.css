@@ -168,6 +168,14 @@
   margin-left: var(--item-x, 0px);
   margin-top: var(--item-y, 0px);
   transform: rotate(var(--item-rot, 0deg));
+  transition: transform 0.3s ease;
+}
+
+/* Hover: phóng to 1.2 (giữ nguyên màu chữ & nền).
+   Đặt trên <li> vì GSAP đang điều khiển transform của thẻ <a>. */
+.bubble-menu-items .pill-list .pill-col:hover {
+  transform: rotate(var(--item-rot, 0deg)) scale(1.2);
+  z-index: 1; /* nổi lên trên các box bên cạnh khi phóng to */
 }
 
 .bubble-menu-items .pill-link {
@@ -195,13 +203,6 @@
   box-sizing: border-box;
   white-space: nowrap;
   overflow: hidden;
-}
-
-@media (min-width: 900px) {
-  .bubble-menu-items .pill-link:hover {
-    background: var(--hover-bg);
-    color: var(--hover-color);
-  }
 }
 
 .bubble-menu-items .pill-link .pill-label {
@@ -232,16 +233,6 @@
     padding: clamp(1rem, 2vw, 2rem) 1.5em;
     min-height: 40px;
   }
-
-  .bubble-menu-items .pill-link:hover {
-    transform: scale(1.06);
-
-    color: var(--hover-color);
-  }
-
-  .bubble-menu-items .pill-link:active {
-    transform: scale(0.94);
-  }
 }
 
 .bubble-menu-items {
@@ -261,4 +252,26 @@
 
 .bubble-menu .menu-btn.open .menu-line {
   background: #ffffff;
+}
+
+/* =========================
+   iPad dọc (iPad 11 inch: 834 × 1194)
+========================= */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .bubble-menu {
+    padding: 0 3em;
+  }
+
+  /* Khung logo co theo logo, không bị bó trong ô tròn 80px */
+  .bubble-menu .logo-bubble {
+    width: auto;
+    padding: 0;
+  }
+
+  .bubble-menu .logo-content > img {
+    height: 35px; /* ← đổi số này để logo to/nhỏ trên iPad */
+    width: auto;
+    max-height: none;
+    max-width: none;
+  }
 }
