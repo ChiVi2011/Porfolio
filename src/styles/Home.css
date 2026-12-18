@@ -111,7 +111,24 @@
   color: transparent;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
+.scroll-locked {
+  overflow: hidden;
+}
 
+.lanyardGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.lanyardGate .lanyard {
+  width: 100%;
+  height: 100%;
+}
 /* =========================
    TABLET NGANG
 ========================= */
