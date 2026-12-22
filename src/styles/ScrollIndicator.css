@@ -31,6 +31,9 @@
   background: #b04cf5;
   animation: mouseScroll 1.6s ease-in-out infinite;
 }
+body:has(.lanyardGate) .ScrollIndicator {
+  display: none;
+}
 
 @keyframes mouseScroll {
   0% {

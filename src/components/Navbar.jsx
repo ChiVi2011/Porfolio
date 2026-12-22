@@ -2,16 +2,17 @@ import { useState, useEffect } from "react";
 import "../styles/Navbar.css";
 import Logo from "../assets/logo.png";
 import BubbleMenu from "./BubbleMenu";
+import { ArrowDownToLine } from "lucide-react";
 const navMenu = [
-  { label: "Trang chủ", href: "#home" },
+  { href: "#home" },
   { label: "Về Tôi", href: "#about" },
   { label: "Kỹ Năng", href: "#skill" },
   { label: "Dự Án", href: "#project" },
-  { label: "Chứng Chỉ", href: "#certificate" },
+  // { label: "Chứng Chỉ", href: "#certificate" },
+  { label: "CV", href: "#CV", icons: ArrowDownToLine },
 ];
 // Tạo số ngẫu nhiên trong khoảng [min, max] → mỗi lần tải trang menu xếp khác nhau
 const random = (min, max) => Math.round(min + Math.random() * (max - min));
-
 const bubbleItems = navMenu.map((item) => ({
   ...item,
   ariaLabel: item.label,
@@ -72,7 +73,9 @@ export default function Navbar() {
         </div>
         <nav className="navbar" data-aos="fade-down">
           <div className="logo">
-            <img src={Logo} alt="" />
+            <a href="#home">
+              <img src={Logo} alt="" />
+            </a>
           </div>
           <div className="navMenu" data-aos="fade-down">
             {navMenu.map((item) => (
@@ -82,11 +85,12 @@ export default function Navbar() {
                 className={activeMenu === item.href ? "active" : ""}
                 onClick={() => setActiveMenu(item.href)}
               >
+                {item.icons && <item.icons size={16} />}
                 {item.label}
               </a>
             ))}
+            {/* <button className="btn">Contact</button> */}
           </div>
-          <button className="btn">Liên Hệ</button>
         </nav>
       </div>
     </>

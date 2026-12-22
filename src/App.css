@@ -3,8 +3,14 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -78,4 +84,20 @@ main.animated-bg {
 #project {
   background: #fff;
   /* scroll-snap-align: center; */
+}
+@font-face {
+  font-family: "Font_title";
+  src: url("./assets/font/1FTV-HF-Gesco-id0oy5.ttf") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Font_family";
+  src: url("./assets/font/Neon80s.ttf") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-main: "Font_title", sans-serif;
+  --font-family: "Font_family", sans-serif;
 }

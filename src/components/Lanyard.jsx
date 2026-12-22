@@ -9,21 +9,22 @@ const CARD_SIZES = {
   portrait: [1.6, 2.25],
   landscape: [2.25, 1.6],
 };
+// Vị trí điểm treo dây theo chiều ngang (tỉ lệ so với bề rộng khung: 0 = mép trái, 1 = mép phải)
 const ANCHORS = { left: 0.27, center: 0.5, right: 0.73 };
-const THICKNESS = 0.018;
-const BEVEL = 0.007;
-const JOINTS = 4;
-const NODE_WEIGHT = 1 / 0.05;
-const MAX_STEP = 1 / 960;
-const ITERATIONS = 2;
-const SAMPLES = 72;
-const FOV = 24;
-const STRAP_WIDTH = 0.36;
-const RING_RADIUS = 0.095;
-const RING_TUBE = 0.0135;
-const EYELET_RADIUS = 0.036;
-const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 1024;
+const THICKNESS = 0.018; // Độ dày của thẻ
+const BEVEL = 0.007; // Độ vát (bo cạnh) quanh viền thẻ
+const JOINTS = 4; // Số đoạn chia nhỏ sợi dây để mô phỏng vật lý (càng nhiều dây càng mềm, nặng máy hơn)
+const NODE_WEIGHT = 1 / 0.05; // Nghịch đảo khối lượng mỗi điểm nối trên dây (mỗi điểm nặng 0.05)
+const MAX_STEP = 1 / 960; // Bước thời gian tối đa của 1 lần tính vật lý (giây) → chia nhỏ để mô phỏng ổn định
+const ITERATIONS = 2; // Số vòng giải ràng buộc (giữ độ dài dây) trong mỗi bước vật lý
+const SAMPLES = 72; // Số điểm lấy mẫu dọc sợi dây khi vẽ → dây trông mượt hơn
+const FOV = 24; // Góc nhìn của camera (độ) – nhỏ thì ít méo phối cảnh, trông "phẳng" hơn
+const STRAP_WIDTH = 0.36; // Bề rộng mặc định của dây đeo
+const RING_RADIUS = 0.095; // Bán kính khoen kim loại nối dây với thẻ
+const RING_TUBE = 0.0135; // Độ dày (ống) của khoen kim loại
+const EYELET_RADIUS = 0.036; // Bán kính khoen nhỏ ở đầu kẹp dây
+const CLAMP_BODY = 0.15; // Chiều cao phần kẹp giữ đầu dây
+const FACE_WIDTH = 1024; // Độ rộng (px) ảnh vẽ mặt thẻ – lớn hơn thì nét hơn nhưng tốn bộ nhớ
 
 const FINISHES = {
   glossy: {
@@ -1611,7 +1612,8 @@ const Lanyard = ({
       ref={containerRef}
       className={`lanyard ${className}`.trim()}
       style={style}
-    />
+    >
+    </div>
   );
 };
 

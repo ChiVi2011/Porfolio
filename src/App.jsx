@@ -6,10 +6,12 @@ import About from "./pages/about";
 import Skill from "./pages/skill";
 import CustomCursor from "./components/CustomCursor";
 import Project from "./pages/project";
+import SmoothScroll from "./components/SmoothScroll";
 
 function App() {
   return (
     <>
+      <SmoothScroll />
       <CustomCursor />
       <Navbar />
       <main className="animated-bg">
