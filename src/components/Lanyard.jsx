@@ -1497,7 +1497,8 @@ const Lanyard = ({
       if (!settingsRef.current.interactive || unlocked) return;
       toPointer(event);
       if (sim.grab) {
-        const { onUnlock: notify, threshold } = unlockRef.current;
+        const { onUnlock: notify, unlockThreshold: threshold } =
+          unlockRef.current;
         if (
           dragStart &&
           typeof notify === "function" &&

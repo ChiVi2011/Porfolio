@@ -97,7 +97,10 @@
     gap: 20px;
   }
   .navMenu {
-    gap: clamp(20px, 3.6vw, 44px);
+    gap: clamp(20px, 3vw, 44px);
+  }
+  .navMenu a {
+    font-size: 15px;
   }
 }
 .mobile-navbar {

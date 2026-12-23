@@ -536,8 +536,16 @@
   z-index: 9999;
   width: 100%;
   height: 100vh;
+  /* Trên iPad/Safari, 100dvh bám theo chiều cao khả dụng thật (tránh bị thanh địa chỉ che) */
+  height: 100dvh;
   background-color: #ffffff;
   overflow: hidden;
+}
+
+/* Khung con phải phủ kín gate thì .lanyard / canvas mới cao 100% viewport */
+.lanyardStage {
+  width: 100%;
+  height: 100%;
 }
 
 .lanyardGate .lanyard {
@@ -564,6 +572,7 @@
     z-index: 9999;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     background-color: #ffffff;
     overflow: hidden;
   }

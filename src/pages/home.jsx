@@ -46,6 +46,20 @@ const jobCharVariants = {
   },
 };
 
+// Kích thước thẻ treo trước khi vào Home:
+// - Mặc định 0.38 theo chiều cao khung
+// - Tablet / iPad nằm ngang (vd. iPad 11" 1194×834): tăng lên 0.46 để thẻ to và cân khung hình hơn
+const GATE_CARD_SIZE_DEFAULT = 0.38;
+const GATE_CARD_SIZE_TABLET_LANDSCAPE = 0.46;
+const GATE_TABLET_LANDSCAPE_QUERY =
+  "(min-width: 600px) and (max-width: 1366px) and (orientation: landscape)";
+
+const getGateCardSize = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia(GATE_TABLET_LANDSCAPE_QUERY).matches
+    ? GATE_CARD_SIZE_TABLET_LANDSCAPE
+    : GATE_CARD_SIZE_DEFAULT;
+
 export default function Home() {
   const jobTile = [
     { tile: "Frontend Developer" },
@@ -68,6 +82,20 @@ export default function Home() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   // Chỉ chạy hiệu ứng xuất hiện của home sau khi tấm chắn đã mở xong
   const [revealed, setRevealed] = useState(false);
+  // Tự đổi kích thước thẻ khi xoay ngang/dọc hoặc đổi kích thước cửa sổ
+  const [gateCardSize, setGateCardSize] = useState(getGateCardSize);
+  useEffect(() => {
+    const query = window.matchMedia(GATE_TABLET_LANDSCAPE_QUERY);
+    const syncGateCardSize = () =>
+      setGateCardSize(
+        query.matches
+          ? GATE_CARD_SIZE_TABLET_LANDSCAPE
+          : GATE_CARD_SIZE_DEFAULT,
+      );
+    syncGateCardSize();
+    query.addEventListener?.("change", syncGateCardSize);
+    return () => query.removeEventListener?.("change", syncGateCardSize);
+  }, []);
   //Set diều kiện mở khóa
   useEffect(() => {
     document.body.classList.toggle("scroll-locked", !isUnlocked); // Thêm lớp class "scroll-locked"
@@ -144,7 +172,9 @@ export default function Home() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6, ease: "easeInOut" }}
             >
-              <div>
+              {/* Khung bao phủ kín .lanyardGate để canvas chiếm toàn bộ viewport
+                  (thiếu height: 100% thì canvas bị co còn nửa chiều cao, thẻ nhỏ đi) */}
+              <div className="lanyardStage">
                 <Lanyard
                   frontImage={Img5}
                   backImage="/card-back.png"
@@ -154,7 +184,7 @@ export default function Home() {
                   orientation="portrait"
                   finish="glossy"
                   cornerRadius={0.3} // Góc bo của thẻ
-                  size={0.38} // Tỷ lệ kích thước thẻ theo chiều cao khung
+                  size={gateCardSize} // Tỷ lệ kích thước thẻ theo chiều cao khung
                   anchor="center"
                   strapLength={0.5} // chiều dài dây
                   strapColor="#ffffff"
