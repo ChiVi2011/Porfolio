@@ -90,7 +90,7 @@ export default function Home() {
     if (!home) return;
 
     const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     const noHover = window.matchMedia("(hover: none)").matches;
     if (reduceMotion || noHover) return;
@@ -116,8 +116,8 @@ export default function Home() {
       }
 
       // Parallax: -1 -> 1 theo vị trí chuột
-      home.style.setProperty("--nx", ((pointerX / window.innerWidth) - 0.5) * 2);
-      home.style.setProperty("--ny", ((pointerY / window.innerHeight) - 0.5) * 2);
+      home.style.setProperty("--nx", (pointerX / window.innerWidth - 0.5) * 2);
+      home.style.setProperty("--ny", (pointerY / window.innerHeight - 0.5) * 2);
     };
 
     const onPointerMove = (event) => {
@@ -210,7 +210,7 @@ export default function Home() {
             >
               <p>Xin chào! mình là</p>
               <h2>NGUYỄN CHÍ VĨ</h2>
-              <span className="homeIntroLine" aria-hidden="true" />
+              {/* <span className="homeIntroLine" aria-hidden="true" /> */}
             </div>
 
             <div className="image">

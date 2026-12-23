@@ -38,11 +38,28 @@
   font-size: 26px;
   color: #625b70;
 }
+/* Gạch chân gradient chạy ra khi trang Home mở khóa */
+.homeIntroLine {
+  display: block;
+  width: 0;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed 0%, #c084fc 55%, transparent 100%);
+  opacity: 0.85;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+.home[data-revealed="true"] .homeIntroLine {
+  width: clamp(72px, 7vw, 120px);
+}
 .image {
   position: absolute;
   left: 50%;
   bottom: 0;
-  transform: translateX(-50%);
+  /* Nghiêng nhẹ theo con trỏ (biến --nx/--ny do home.jsx cập nhật) */
+  transform: translateX(-50%)
+    translate3d(calc(var(--nx, 0) * 10px), calc(var(--ny, 0) * 6px), 0);
+  transition: transform 0.35s ease-out;
   height: 95%;
   display: flex;
   align-items: flex-end;
@@ -68,6 +85,10 @@
   max-width: none;
   object-fit: contain;
   object-position: bottom center;
+  /* Đổ bóng tím mềm + nhịp thở rất nhẹ để nhân vật có chiều sâu */
+  filter: drop-shadow(0 26px 42px rgba(76, 29, 149, 0.1));
+  transform-origin: bottom center;
+  animation: characterBreathe 7s ease-in-out infinite;
 }
 .image::before {
   content: "";
@@ -79,17 +100,41 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
 
-  background: radial-gradient(
+  /* background: radial-gradient(
     circle,
     rgba(168, 85, 247, 0.22) 0%,
     rgba(124, 58, 237, 0.12) 38%,
     rgba(124, 58, 237, 0.04) 62%,
     transparent 75%
-  );
+  ); */
 
   filter: blur(35px);
+  animation: homeAuraPulse 9s ease-in-out infinite;
+  will-change: transform, opacity;
   z-index: -1;
   pointer-events: none;
+}
+
+@keyframes characterBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.012);
+  }
+}
+
+@keyframes homeAuraPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 1;
+  }
 }
 
 .homeWaves {
@@ -186,8 +231,8 @@
   inset: 0;
   background: radial-gradient(
     520px circle at var(--mx, 50%) var(--my, 45%),
-    rgba(168, 85, 247, 0.1) 0%,
-    rgba(168, 85, 247, 0.04) 45%,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(240, 225, 255, 0.04) 45%,
     transparent 72%
   );
   opacity: 0;
@@ -341,9 +386,17 @@
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
+  /* Khi mở khóa: chữ quét hiện từ trên xuống */
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.home[data-revealed="true"] .title_porfolio {
+  clip-path: inset(0 0 0 0);
 }
 
 .title_porfolio h1 {
+  position: relative;
   margin: 0;
   font-family: var(--font-main);
   font-size: clamp(
@@ -366,7 +419,44 @@
   );
   -webkit-background-clip: text;
   background-clip: text;
+  /* Trôi ngược chiều con trỏ một chút để tạo chiều sâu */
+  transform: translate3d(
+    calc(var(--nx, 0) * -14px),
+    calc(var(--ny, 0) * -8px),
+    0
+  );
+  transition: transform 0.35s ease-out;
+  will-change: transform;
 }
+
+/* Hai lớp chữ phụ (dùng data-text):
+   - ::before: vệt sáng tím quét chậm qua chữ
+   - ::after: bản gradient đậm, chỉ hiện quanh con trỏ (mask tròn) */
+.title_porfolio h1::before,
+.title_porfolio h1::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+
+/* .title_porfolio h1::before {
+  background-size: 260% 100%;
+  animation: titleSheen 8s ease-in-out infinite;
+}
+
+.title_porfolio h1::after {
+  background: linear-gradient(180deg, #7c3aed 0%, #a855f7 55%, #d8b4fe 100%);
+  -webkit-mask-image: radial-gradient(
+    circle 200px at var(--tx, 50%) var(--ty, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.7) 45%,
+    transparent 72%
+  );
+} */
 
 .homeTitleJob {
   --job-size: 65px;
@@ -581,6 +671,47 @@
   .title_porfolio h1 {
     font-size: clamp(58px, 17vw, 146px); /* kéo rộng gần hết màn hình */
     letter-spacing: 0.01em;
+    /* Trên điện thoại không có con trỏ: tăng độ đậm gradient để chữ rõ hơn.
+       Phải khai báo lại background-clip: text sau shorthand "background". */
+    background: linear-gradient(
+      180deg,
+      rgba(124, 58, 237, 0.32) 0%,
+      rgba(139, 92, 246, 0.2) 55%,
+      rgba(192, 132, 252, 0.12) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* Trang trí nền gọn lại cho màn hình nhỏ */
+  .homeOrb {
+    filter: blur(44px);
+    opacity: 0.42;
+  }
+
+  .homeOrb1 {
+    width: 260px;
+    height: 260px;
+    left: -12%;
+    top: 20%;
+  }
+
+  .homeOrb2 {
+    width: 300px;
+    height: 300px;
+    right: -16%;
+    top: 30%;
+  }
+
+  .homeOrb3 {
+    width: 380px;
+    height: 380px;
+    bottom: -20%;
+  }
+
+  .homeSparkStar {
+    width: 12px;
+    height: 12px;
   }
 
   /* JOB TITLE */
@@ -709,6 +840,25 @@
     font-size: clamp(96px, 15vw, 190px);
   }
 
+  /* Trang trí nền gọn hơn cho tablet */
+  .homeOrb1 {
+    width: 320px;
+    height: 320px;
+    left: 0;
+  }
+
+  .homeOrb2 {
+    width: 380px;
+    height: 380px;
+    right: -4%;
+  }
+
+  .homeOrb3 {
+    width: 480px;
+    height: 480px;
+    bottom: -24%;
+  }
+
   .homeTitleJob {
     --job-size: 75px;
     position: absolute;
@@ -743,5 +893,39 @@
 
   .homeIntro h2 {
     font-size: 44px;
+  }
+}
+
+/* Thiết bị cảm ứng (không có con trỏ chuột): tắt các hiệu ứng phụ thuộc chuột,
+   giữ lại quầng sáng/đốm bay và gradient đậm hơn cho chữ. */
+@media (hover: none) {
+  .homeSpotlight,
+  .title_porfolio h1::before,
+  .title_porfolio h1::after {
+    display: none;
+  }
+}
+
+/* Người dùng bật giảm chuyển động: tắt animation/transition, vẫn hiện đủ nội dung */
+@media (prefers-reduced-motion: reduce) {
+  .title_porfolio {
+    clip-path: none;
+  }
+
+  .title_porfolio h1,
+  .title_porfolio h1::before,
+  .title_porfolio h1::after,
+  .homeOrb,
+  .homeSpark,
+  .homeSpotlight,
+  .characterAtropos img,
+  .image::before,
+  .homeIntroLine {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .homeIntroLine {
+    width: clamp(72px, 7vw, 120px);
   }
 }
