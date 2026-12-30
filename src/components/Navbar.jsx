@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "../styles/Navbar.css";
-import Logo from "../assets/logo.png";
+import Logo from "../assets/favicon/android-chrome-192x192.png";
 import BubbleMenu from "./BubbleMenu";
 import { ArrowDownToLine } from "lucide-react";
 const navMenu = [

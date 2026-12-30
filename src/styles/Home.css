@@ -601,19 +601,27 @@
   /* INTRO */
   .homeIntro {
     position: relative;
-    /* Tên nằm ngay dưới tiêu đề PORTFOLIO (tiêu đề đã chiếm chỗ navbar) */
-    margin: 6px 0 0 30px;
-    align-self: flex-start;
-    text-align: left;
-    width: auto;
+    /* Tên nằm ngay dưới tiêu đề PORTFOLIO, căn giữa và cách đều theo bề ngang */
+    margin: clamp(8px, 1.6vw, 14px) 0 0;
+    align-self: center;
+    text-align: center;
+    width: 100%;
     z-index: 3;
   }
 
   .homeIntro h2 {
-    font-size: 35px;
+    /* Rộng vừa đúng chữ + margin auto để nằm giữa, giữ trọn dải màu gradient trên chữ.
+       Cỡ chữ scale theo bề ngang (34 → 60px) để cân với PORTFOLIO và khớp tablet 767px */
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    font-size: clamp(34px, 8vw, 60px);
+    line-height: 1.12;
+    letter-spacing: 0.01em;
   }
 
   .homeIntro p {
+    display: none;
     font-size: 15px;
   }
 
@@ -621,7 +629,7 @@
   .image {
     position: absolute;
     width: 100%;
-    height: 60%;
+    height: 55%;
     left: 50%;
     bottom: 10%;
     transform: translateX(-50%);
@@ -673,7 +681,8 @@
     top: auto;
     transform: none;
     width: 100%;
-    margin-top: clamp(78px, 9.5vh, 92px); /* chừa chỗ cho navbar mobile */
+    /* Chừa đúng khoảng cho navbar mobile (bubble menu cao ~96px) ở mọi chiều cao màn hình */
+    margin-top: 96px;
     z-index: 2;
   }
 
@@ -739,18 +748,10 @@
 }
 
 /* Điện thoại màn hình thấp (vd. 390×667): thu ảnh nhân vật lại một chút
-   để tiêu đề + tên phía trên không đè lên đầu nhân vật */
+   để tiêu đề + tên + nhân vật vẫn thoáng, không đè lên nhau */
 @media screen and (min-width: 376px) and (max-width: 767px) and (max-height: 760px) {
   .image {
     height: 54%;
-  }
-
-  .homeIntro {
-    margin-top: 2px;
-  }
-
-  .title_porfolio {
-    margin-top: clamp(68px, 9.5vh, 80px);
   }
 }
 
